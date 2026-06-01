@@ -77,16 +77,12 @@ public class CategoriaDAO {
         return lista;
     }
 
-    /**
-     * Método gerado automaticamente pela interface. 
-     * Agora ele reaproveita o 'listarTodas()' para retornar os dados corretamente.
-     * @return 
-     */
+    
    public Iterable<Categoria> listarCategorias() {
         try {
             return listarTodas();
         } catch (SQLException e) {
-            // ISSO VAI MOSTRAR O ERRO REAL EM UMA JANELA NA TELA
+       
             javax.swing.JOptionPane.showMessageDialog(null, 
                 "Erro de Conexão/SQL: " + e.getMessage(), 
                 "Erro Crítico", 
