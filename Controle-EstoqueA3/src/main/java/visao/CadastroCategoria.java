@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package visao;
 import dao.CategoriaDAO;
 import java.awt.HeadlessException;
@@ -272,6 +269,11 @@ public void listarCategorias(){
                 "ID", "NOME", "TAMANHO", "EMBALAGEM"
             }
         ));
+        tblCategoria.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblCategoriaMouseClicked(evt);
+            }
+        });
         jScrollPane12.setViewportView(tblCategoria);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -445,6 +447,28 @@ public void listarCategorias(){
         }
         // TODO add your handling code here:
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void tblCategoriaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblCategoriaMouseClicked
+                                         
+
+    txtNome.setText(
+        tblCategoria.getValueAt(
+            tblCategoria.getSelectedRow(), 1
+        ).toString()
+    );
+
+    cbTamanho.setSelectedItem(
+        tblCategoria.getValueAt(
+            tblCategoria.getSelectedRow(), 2
+        ).toString()
+    );
+
+    cbEmbalagem.setSelectedItem(
+        tblCategoria.getValueAt(
+            tblCategoria.getSelectedRow(), 3
+        ).toString()
+    );       // TODO add your handling code here:
+    }//GEN-LAST:event_tblCategoriaMouseClicked
 
     /**
      * @param args the command line arguments
